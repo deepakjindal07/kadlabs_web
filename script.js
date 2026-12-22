@@ -43,37 +43,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Featured Phone Mockup Carousel
-  const sliderTrack = document.getElementById('phone-slider-track');
-  const prevBtn = document.getElementById('mockup-prev');
-  const nextBtn = document.getElementById('mockup-next');
-  const dots = document.querySelectorAll('.carousel-dot');
-  const pillTitle = document.getElementById('pill-title');
-  const pillDesc = document.getElementById('pill-desc');
-  const pillIcon = document.getElementById('pill-icon');
+  // 3. Phone mockup carousels (K-Cleaner and Kalm Rain)
+  document.querySelectorAll('[data-phone-carousel]').forEach((root) => {
+    const sliderTrack = root.querySelector('.phone-slider-track');
+    const prevBtn = root.querySelector('.carousel-prev');
+    const nextBtn = root.querySelector('.carousel-next');
+    const dots = root.querySelectorAll('.carousel-dot');
+    const pillTitle = root.querySelector('.pill-title');
+    const pillDesc = root.querySelector('.pill-desc');
+    const pillIcon = root.querySelector('.pill-icon');
+    const slides = sliderTrack ? sliderTrack.querySelectorAll('.phone-slide') : [];
 
-  if (sliderTrack) {
-    const slides = sliderTrack.querySelectorAll('.phone-slide');
+    if (!sliderTrack || !slides.length) return;
+
     let currentIndex = 0;
     const totalSlides = slides.length;
-
-    const pillData = [
-      {
-        icon: '⚡',
-        title: 'Storage & Device Clarity',
-        desc: 'Transparent scan &middot; On-device control'
-      },
-      {
-        icon: '📁',
-        title: 'File & Duplicate Discovery',
-        desc: 'Categorized breakdown &middot; Duplicate detection'
-      },
-      {
-        icon: '🔋',
-        title: 'Telemetry & App Diagnostics',
-        desc: 'Battery health &middot; Data monitor &middot; App telemetry'
-      }
-    ];
 
     const updateCarousel = (index) => {
       currentIndex = (index + totalSlides) % totalSlides;
@@ -89,11 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
         dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
 
-      if (pillData[currentIndex]) {
-        if (pillIcon) pillIcon.textContent = pillData[currentIndex].icon;
-        if (pillTitle) pillTitle.textContent = pillData[currentIndex].title;
-        if (pillDesc) pillDesc.innerHTML = pillData[currentIndex].desc;
-      }
+      const slide = slides[currentIndex];
+      if (pillIcon) pillIcon.textContent = slide.getAttribute('data-icon') || '';
+      if (pillTitle) pillTitle.textContent = slide.getAttribute('data-title') || '';
+      if (pillDesc) pillDesc.textContent = slide.getAttribute('data-desc') || '';
     };
 
     if (prevBtn) {
@@ -114,34 +97,25 @@ document.addEventListener('DOMContentLoaded', () => {
       dot.addEventListener('click', (e) => {
         e.preventDefault();
         const targetIndex = parseInt(dot.getAttribute('data-index'), 10);
-        if (!isNaN(targetIndex)) {
-          updateCarousel(targetIndex);
-        }
+        if (!isNaN(targetIndex)) updateCarousel(targetIndex);
       });
     });
 
-    // Touch swipe support
     let touchStartX = 0;
-    let touchEndX = 0;
-    const phoneScreen = document.getElementById('phone-screen');
+    const phoneScreen = root.querySelector('.phone-screen');
     if (phoneScreen) {
       phoneScreen.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
       }, { passive: true });
 
       phoneScreen.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
+        const diff = touchStartX - e.changedTouches[0].screenX;
         if (Math.abs(diff) > 40) {
-          if (diff > 0) {
-            updateCarousel(currentIndex + 1); // swipe left
-          } else {
-            updateCarousel(currentIndex - 1); // swipe right
-          }
+          updateCarousel(diff > 0 ? currentIndex + 1 : currentIndex - 1);
         }
       }, { passive: true });
     }
-  }
+  });
 
   // 4. Copy email helper
   const copyButtons = document.querySelectorAll('[data-copy-text]');

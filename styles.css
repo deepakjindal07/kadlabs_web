@@ -1103,16 +1103,20 @@ img {
 }
 
 .phone-slide {
-  min-width: 100%;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 100%;
-  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .phone-slide img {
   width: 100%;
   height: 100%;
+  max-width: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: top center;
   display: block;
   user-select: none;
   -webkit-user-drag: none;
@@ -1579,6 +1583,60 @@ img {
   max-width: 700px;
   margin-inline: auto;
   line-height: 1.6;
+}
+
+/* Kalm Rain product section */
+.kalm-section {
+  padding-bottom: 90px;
+}
+
+.kalm-lead {
+  max-width: 760px;
+  margin-top: -8px;
+}
+
+.kalm-pills {
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+.kalm-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.kalm-gallery figure {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.kalm-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #07141c;
+}
+
+.kalm-gallery figcaption {
+  padding: 12px 14px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+.kalm-note {
+  margin-top: 22px;
+  margin-bottom: 18px;
+  max-width: 760px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -2501,6 +2559,10 @@ footer.doc-footer {
     grid-template-columns: 1fr;
     gap: 20px;
   }
+  .kalm-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
   .app-card-featured {
     grid-column: 1 / -1;
   }
@@ -2691,6 +2753,9 @@ footer.doc-footer {
 }
 
 @media (max-width: 480px) {
+  .kalm-gallery {
+    grid-template-columns: 1fr;
+  }
   .phone-carousel-container {
     gap: 6px;
   }
