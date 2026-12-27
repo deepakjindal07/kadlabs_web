@@ -49,13 +49,13 @@
         <div class="meta-item"><strong>Developer:</strong> Deepak&nbsp;Kumar / KAD&nbsp;Labs</div>
         <div class="meta-item"><strong>Application ID:</strong> <code>com.kadlabs.kalmrain</code></div>
         <div class="meta-item"><strong>Effective Date:</strong> December 4, 2026</div>
-        <div class="meta-item"><strong>Last Updated:</strong> December 4, 2026</div>
-        <div class="meta-item"><strong>Document Version:</strong> 1.0</div>
+        <div class="meta-item"><strong>Last Updated:</strong> December 27, 2026</div>
+        <div class="meta-item"><strong>Document Version:</strong> 1.1</div>
       </div>
     </header>
 
     <div class="callout">
-      <strong>Summary:</strong> Kalm Rain is a sleep, focus, and relaxation app. You can use it as a guest, with preferences, favorites, and listening stats kept on your device. Signing in is optional. Kalm Rain does not show third-party ads and does not include Google AdMob or ad-tracking SDKs. Subscriptions are processed by Google Play and verified by RevenueCat. Kalm Rain does not collect or store your credit card or payment details.
+      <strong>Summary:</strong> Kalm Rain is a sleep, focus, and relaxation app. You can use it as a guest, with preferences, favorites, saved mixes, and listening stats kept on your device. Signing in with Google is optional. Kalm Rain does not show third-party ads and does not include Google AdMob or ad-tracking SDKs. Subscriptions and one-time Lifetime Access purchases are processed by Google Play and verified by RevenueCat. Kalm Rain does not collect or store your credit card or payment details.
     </div>
 
     <!-- Table of Contents -->
@@ -84,7 +84,7 @@
           This Privacy Policy explains how <strong>Kalm Rain</strong> ("the app"), developed by <strong>Deepak Kumar</strong> of <strong>KAD Labs</strong>, handles information when you use the app on your Android device. The application package name is <code>com.kadlabs.kalmrain</code>.
         </p>
         <p>
-          Kalm Rain is a sleep, focus, and relaxation app. It offers ambient rain and nature soundscapes, a multi-track sound mixer, sleep stories, guided meditations, a sleep timer, and offline audio caching.
+          Kalm Rain is a sleep, focus, and relaxation app. It offers ambient rain and nature soundscapes, a multi-track sound mixer, sleep stories, guided meditations and wellness journeys, breathing exercises, a focus timer, a sleep timer, and offline audio caching.
         </p>
         <p>
           You can use Kalm Rain without creating an account. If you choose to sign in, basic account identifiers are used to sync your preferences and wellness or listening progress, as described below. This policy is intended to support the Google Play Store listing and the app's Data Safety disclosures.
@@ -99,7 +99,7 @@
         </p>
         <ul>
           <li>
-            <strong>Preferences, favorites, and listening stats</strong> are stored locally with Android <code>SharedPreferences</code>.
+            <strong>Preferences, favorites, saved mixes, and listening stats</strong> are stored locally with Android <code>SharedPreferences</code>.
           </li>
           <li>
             <strong>Offline audio</strong> that you cache for playback without a network connection is stored in the app's local audio cache.
@@ -114,18 +114,19 @@
       <section id="account">
         <h2>3. Optional Account &amp; Sign-In</h2>
         <p>
-          Signing in is optional. If you create or use an account, Kalm Rain uses <strong>Supabase Auth</strong>. You may sign in with <strong>email and password</strong> or with <strong>Google Sign-In</strong>.
+          Signing in is optional. If you create or use an account, Kalm Rain uses <strong>Google Sign-In</strong> powered by <strong>Supabase Auth</strong>.
         </p>
         <p>
-          When you sign in, the app collects these basic account identifiers so it can recognize you and sync your data:
+          When you sign in, the app collects these basic account identifiers from your Google account so it can recognize you and sync your data:
         </p>
         <ul>
           <li><strong>Email address</strong></li>
           <li><strong>Display name</strong></li>
+          <li><strong>Profile photo URL</strong> (when provided by Google)</li>
           <li><strong>User ID</strong></li>
         </ul>
         <p>
-          These identifiers are used to sync your preferences and your wellness and listening progress across sessions. If you sign in with Google, Google provides the authentication result (typically your email address, name, and an account identifier) under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Supabase processes the account and synced data as the app's authentication and data backend. See the <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>.
+          These identifiers are used to sync your preferences, favorites, custom mixes, and your wellness and listening progress across sessions (including migrating existing guest data into your account when you sign in). Google provides the authentication result under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Supabase processes the account and synced data as the app's authentication and data backend. See the <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>.
         </p>
         <p>
           You can keep using Kalm Rain as a guest if you do not want an account. Signing out stops further cloud sync from that session. Deleting the account is described in <a href="#retention">Data Retention &amp; Account Deletion</a>.
@@ -136,7 +137,7 @@
       <section id="subscriptions">
         <h2>4. Subscriptions &amp; Payments</h2>
         <p>
-          Kalm Rain offers optional in-app subscriptions: <strong>Monthly</strong> and <strong>Yearly</strong>, each with a <strong>3-day free trial</strong> where Google Play makes that trial available. Purchases are processed by <strong>Google Play Billing</strong>. Entitlement status is managed with <strong>RevenueCat</strong> (<code>purchases_flutter</code>).
+          Kalm Rain offers optional in-app purchases: auto-renewing <strong>Monthly</strong> and <strong>Yearly</strong> subscriptions (the Yearly plan includes a <strong>3-day free trial</strong> where Google Play makes that trial available), as well as a one-time <strong>Lifetime Access</strong> purchase. Purchases are processed by <strong>Google Play Billing</strong>. Entitlement status is managed with <strong>RevenueCat</strong> (<code>purchases_flutter</code>).
         </p>
         <p>
           Kalm Rain does <strong>not</strong> collect or store your credit card number, bank account number, or other payment-card details. Google Play handles the payment. RevenueCat receives purchase receipts and an app user ID only to verify whether your subscription is active. RevenueCat does not receive your payment-card details from Kalm Rain.
@@ -182,6 +183,11 @@
                 <td><code>INTERNET</code></td>
                 <td>Stream audio, sync an optional account, and verify subscription status.</td>
                 <td>Streaming, sign-in, sync, and subscription checks cannot complete until a connection is available. Previously cached audio can still play offline.</td>
+              </tr>
+              <tr>
+                <td><code>com.android.vending.BILLING</code></td>
+                <td>Process optional in-app subscriptions and Lifetime Access purchases through Google Play Billing.</td>
+                <td>Purchases and subscription restoration cannot be completed through Google Play.</td>
               </tr>
               <tr>
                 <td><code>WAKE_LOCK</code></td>
@@ -231,22 +237,22 @@
             </thead>
             <tbody>
               <tr>
-                <td>Supabase Auth</td>
+                <td>Supabase Auth &amp; Database</td>
                 <td>Supabase</td>
-                <td>Email address, display name, user ID, and synced preferences and wellness or listening progress when you are signed in</td>
+                <td>Email address, display name, profile photo URL, user ID, and synced preferences, favorites, custom mixes, and wellness or listening progress when you are signed in</td>
                 <td>Optional account sign-in and cloud sync</td>
               </tr>
               <tr>
                 <td>Google Sign-In</td>
                 <td>Google LLC</td>
-                <td>Authentication request and the Google account profile used to sign in (email, name, and account identifier)</td>
+                <td>Authentication request and the Google account profile used to sign in (email, name, profile photo URL, and account identifier)</td>
                 <td>Optional Google sign-in</td>
               </tr>
               <tr>
                 <td>Google Play Billing</td>
                 <td>Google LLC</td>
                 <td>Purchase transaction handled by Google Play. Kalm Rain does not receive your card details.</td>
-                <td>Monthly and yearly subscriptions, including the 3-day free trial</td>
+                <td>Monthly and yearly subscriptions (including the 3-day free trial on Yearly where eligible) and one-time Lifetime Access purchases</td>
               </tr>
               <tr>
                 <td>RevenueCat (<code>purchases_flutter</code>)</td>
@@ -300,7 +306,7 @@
         </p>
         <ul>
           <li>
-            <strong>In the app:</strong> Open <strong>Profile → Delete Account</strong> and confirm. This permanently deletes your account and the cloud data tied to it, including your email address, display name, user ID, synced preferences, and synced wellness or listening progress stored for that account.
+            <strong>In the app:</strong> Open <strong>Profile → Delete Account</strong> and confirm. This permanently deletes your account and the cloud data tied to it, including your email address, display name, profile photo URL, user ID, synced preferences, favorites, and synced wellness or listening progress stored for that account.
           </li>
           <li>
             <strong>By email:</strong> Send a deletion request from the email address on the account to <a href="mailto:deepak.jindal07@gmail.com">deepak.jindal07@gmail.com</a>. Use the subject "Kalm Rain account deletion" and include the email address of the account to delete. The same account and cloud data described above will be deleted.
@@ -337,7 +343,7 @@
           <li>The app does not include an advertising SDK that would transmit data for ad tracking.</li>
         </ul>
         <p>
-          No method of electronic storage or transmission is completely secure. Keep your device operating system updated, and use a strong, unique password if you create an email account.
+          No method of electronic storage or transmission is completely secure. Keep your device operating system and Google account security settings up to date.
         </p>
       </section>
 
@@ -380,8 +386,8 @@
     <footer class="doc-footer">
       <div class="footer-content">
         <div>
-          <p><strong>Kalm Rain Privacy Policy</strong> • Version 1.0</p>
-          <p>Effective Date: December 4, 2026 • Developed by Deepak Kumar / KAD Labs</p>
+          <p><strong>Kalm Rain Privacy Policy</strong> • Version 1.1</p>
+          <p>Effective Date: December 4, 2026 • Last Updated: December 27, 2026 • Developed by Deepak Kumar / KAD Labs</p>
           <p>&copy; 2026 Deepak Kumar. All rights reserved.</p>
         </div>
         <div>
