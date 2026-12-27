@@ -10,16 +10,19 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KAD Labs">
   <meta property="og:url" content="https://kad-labs.com/">
   <meta property="og:title" content="KAD Labs — Apps · Tools · Innovation">
   <meta property="og:description" content="Useful apps. Thoughtfully built. Discover K-Cleaner, Kalm Rain, and practical digital tools crafted by KAD Labs.">
   <meta property="og:image" content="https://kad-labs.com/assets/kcleaner-logo.png">
+  <meta property="og:image:alt" content="KAD Labs — K-Cleaner and Kalm Rain Android apps">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="KAD Labs — Apps · Tools · Innovation">
   <meta name="twitter:description" content="Useful apps. Thoughtfully built. Meet K-Cleaner and Kalm Rain from KAD Labs.">
   <meta name="twitter:image" content="https://kad-labs.com/assets/kcleaner-logo.png">
+  <meta name="twitter:image:alt" content="KAD Labs — K-Cleaner and Kalm Rain Android apps">
 
   <title>KAD Labs — Apps · Tools · Innovation</title>
 
@@ -31,23 +34,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261204c">
+  <link rel="stylesheet" href="styles.css?v=20261227a">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "KAD Labs",
-    "url": "https://kad-labs.com",
-    "logo": "https://kad-labs.com/favicon.svg",
-    "founder": {
-      "@type": "Person",
-      "name": "Deepak Kumar"
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "KAD Labs",
+      "url": "https://kad-labs.com",
+      "logo": "https://kad-labs.com/assets/kcleaner-logo.png",
+      "founder": {
+        "@type": "Person",
+        "name": "Deepak Kumar"
+      },
+      "description": "Independent software and app studio creating practical utilities and digital tools."
     },
-    "description": "Independent software and app studio creating practical utilities and digital tools.",
-    "sameAs": []
-  }
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "K-Cleaner",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://play.google.com/store/apps/details?id=com.deepak.phonecleaner",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.deepak.phonecleaner",
+      "author": {
+        "@type": "Organization",
+        "name": "KAD Labs"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Kalm Rain",
+      "operatingSystem": "Android",
+      "applicationCategory": "HealthApplication",
+      "url": "https://kad-labs.com/#kalm-rain",
+      "author": {
+        "@type": "Organization",
+        "name": "KAD Labs"
+      }
+    }
+  ]
   </script>
 </head>
 <body>
@@ -63,11 +92,9 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
-        <a href="#apps" class="nav-item">Our Apps</a>
-        <a href="#featured" class="nav-item">K-Cleaner</a>
-        <a href="#kalm-rain" class="nav-item">Kalm Rain</a>
-        <a href="tester.html" class="nav-item">Join Beta</a>
-        <a href="#approach" class="nav-item">Our Approach</a>
+        <a href="#featured" class="nav-item">Apps</a>
+        <a href="#apps" class="nav-item">Upcoming</a>
+        <a href="#approach" class="nav-item">Approach</a>
         <a href="#about" class="nav-item">About</a>
         <a href="#contact" class="nav-item">Contact</a>
       </nav>
@@ -85,17 +112,16 @@
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-      <a href="#apps">Our Apps</a>
-      <a href="#featured">K-Cleaner (Featured)</a>
-      <a href="#kalm-rain">Kalm Rain</a>
-      <a href="tester.html" style="color: var(--accent-lime-dark); font-weight: 700;">Join as Beta Tester &rarr;</a>
-      <a href="#approach">Our Approach</a>
-      <a href="#about">About KAD Labs</a>
+    <div id="mobile-menu" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation">
+      <a href="#featured">Apps</a>
+      <a href="#apps">Upcoming</a>
+      <a href="#approach">Approach</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a href="tester.html" class="drawer-beta-link">Join as Beta Tester &rarr;</a>
       <a href="privacy.html">Website Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="#apps" class="btn btn-primary">Explore Our Apps ↘</a>
+      <a href="#featured" class="btn btn-primary">Explore Our Apps ↘</a>
     </div>
   </header>
 
@@ -122,7 +148,7 @@
           </div>
           <div class="hero-trust">
             <div class="avatar-stack" aria-hidden="true">
-              <img src="assets/deepak-kumar.png" alt="Deepak Kumar" class="hero-avatar-photo">
+              <img src="assets/deepak-kumar.png" alt="" class="hero-avatar-photo" decoding="async">
               <span>✦</span>
               <span>●</span>
             </div>
@@ -143,80 +169,38 @@
             <span class="orbit-dot orbit-dot-3"></span>
           </div>
 
-          <!-- Background Storage Optimization Metric Card -->
-          <div class="art-card card-back storage-chart-card" aria-hidden="true">
-            <div class="storage-chart-header">
-              <span class="storage-chart-title">STORAGE OPTIMIZATION</span>
-              <span class="storage-chart-pill">
-                This Week 
-                <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
+          <!-- Background Kalm Rain Spotlight Card -->
+          <div class="art-card card-back kalm-hero-card">
+            <div class="hero-screen-stage hero-screen-stage-kalm">
+              <img src="assets/kalm-screen-player.jpg" alt="Kalm Rain rain soundscape player screen" class="hero-screen-img" decoding="async">
+              <div class="hero-screen-tag">
+                <span>RAIN &middot; FOCUS &middot; SLEEP</span>
+              </div>
             </div>
 
-            <div class="storage-chart-body">
-              <div class="chart-y-axis">
-                <span>3 GB</span>
-                <span>2 GB</span>
-                <span>1 GB</span>
-                <span>0</span>
-              </div>
+            <div class="card-front-content">
+              <h2 class="card-front-title">Kalm Rain</h2>
+              <p class="card-front-sub">Rain soundscapes, focus &amp; sleep.</p>
+            </div>
 
-              <div class="chart-plot">
-                <div class="chart-grid-lines">
-                  <i></i><i></i><i></i><i></i>
-                </div>
-
-                <div class="chart-bars">
-                  <div class="chart-col">
-                    <div class="chart-bar-fill" style="height: 38%;"></div>
-                    <span class="chart-day">Mon</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="chart-bar-fill" style="height: 30%;"></div>
-                    <span class="chart-day">Tue</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="chart-bar-fill" style="height: 52%;"></div>
-                    <span class="chart-day">Wed</span>
-                  </div>
-                  <div class="chart-col col-highlight">
-                    <div class="chart-tooltip">2.4 GB</div>
-                    <div class="chart-bar-fill bar-featured" style="height: 88%;"></div>
-                    <span class="chart-day">Thu</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="chart-bar-fill" style="height: 40%;"></div>
-                    <span class="chart-day">Fri</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="chart-bar-fill" style="height: 58%;"></div>
-                    <span class="chart-day">Sat</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="chart-bar-fill" style="height: 34%;"></div>
-                    <span class="chart-day">Sun</span>
-                  </div>
-                </div>
+            <div class="card-front-foot">
+              <div class="card-foot-left">
+                <span>WELLNESS &middot; ANDROID</span>
               </div>
+              <a href="#kalm-rain" class="card-foot-btn" aria-label="Explore Kalm Rain">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
             </div>
           </div>
 
           <!-- Foreground K-Cleaner Spotlight Card -->
           <div class="art-card card-front kcleaner-hero-card">
-            <div class="card-app-stage">
-              <span class="stage-bubble bubble-1" aria-hidden="true"></span>
-              <span class="stage-bubble bubble-2" aria-hidden="true"></span>
-              <span class="stage-sparkle" aria-hidden="true">✦</span>
-
-              <div class="hero-kcleaner-showcase">
-                <img src="assets/kcleaner-logo.png" alt="K-Cleaner flagship app logo" class="hero-kcleaner-logo">
-              </div>
-
-              <div class="hero-kcleaner-tag">
-                <svg class="android-icon" width="12" height="14" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
-                  <path d="M6 18c0 .55.45 1 1 1h1v4c0 .55.45 1 1 1s1-.45 1-1v-4h6v4c0 .55.45 1 1 1s1-.45 1-1v-4h1c.55 0 1-.45 1-1V8H6v10zM3.5 8c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-4.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.68 2.23 12.63 2 11.5 2c-1.13 0-2.18.23-3.14.63L6.88 1.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.3 1.3C5.69 4.31 4.5 6.02 4.5 8h14c0-1.98-1.19-3.69-2.97-4.84zM9 5.5c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zm5 0c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75z"/>
-                </svg>
-                <span>FLAGSHIP APP &middot; ANDROID</span>
+            <div class="hero-screen-stage hero-screen-stage-cleaner">
+              <img src="assets/kcleaner-home-screen.png" alt="K-Cleaner Android storage dashboard screen" class="hero-screen-img hero-screen-img-top" decoding="async">
+              <div class="hero-screen-tag">
+                <span>LIVE ON PLAY &middot; ANDROID</span>
               </div>
             </div>
 
@@ -278,16 +262,16 @@
                 <div class="phone-screen" id="phone-screen">
                   <div class="phone-slider-track" id="phone-slider-track">
                     <!-- Slide 1: Cleaner Dashboard -->
-                    <div class="phone-slide active" data-icon="⚡" data-title="Storage &amp; Device Clarity" data-desc="Transparent scan · On-device control">
-                      <img src="assets/kcleaner-home-screen.png" alt="K-Cleaner storage dashboard showing storage metrics and utilities" loading="lazy">
+                    <div class="phone-slide active" aria-hidden="false" data-icon="⚡" data-title="Storage &amp; Device Clarity" data-desc="Transparent scan · On-device control">
+                      <img src="assets/kcleaner-home-screen.png" alt="K-Cleaner storage dashboard showing storage metrics and utilities" loading="lazy" decoding="async">
                     </div>
                     <!-- Slide 2: File Explorer -->
-                    <div class="phone-slide" data-icon="📁" data-title="File &amp; Duplicate Discovery" data-desc="Categorized breakdown · Duplicate detection">
-                      <img src="assets/kcleaner-files-screen.png" alt="K-Cleaner file explorer showing category breakdown and duplicate finder" loading="lazy">
+                    <div class="phone-slide" aria-hidden="true" data-icon="📁" data-title="File &amp; Duplicate Discovery" data-desc="Categorized breakdown · Duplicate detection">
+                      <img src="assets/kcleaner-files-screen.png" alt="K-Cleaner file explorer showing category breakdown and duplicate finder" loading="lazy" decoding="async">
                     </div>
                     <!-- Slide 3: System Diagnostics -->
-                    <div class="phone-slide" data-icon="🔋" data-title="Telemetry &amp; App Diagnostics" data-desc="Battery health · Data monitor · App telemetry">
-                      <img src="assets/kcleaner-tools-screen.png" alt="K-Cleaner diagnostics showing battery telemetry and app manager" loading="lazy">
+                    <div class="phone-slide" aria-hidden="true" data-icon="🔋" data-title="Telemetry &amp; App Diagnostics" data-desc="Battery health · Data monitor · App telemetry">
+                      <img src="assets/kcleaner-tools-screen.png" alt="K-Cleaner diagnostics showing battery telemetry and app manager" loading="lazy" decoding="async">
                     </div>
                   </div>
                 </div>
@@ -310,11 +294,11 @@
           </div>
 
           <!-- Dynamic Floating Pill syncing with active slide -->
-          <div class="phone-floating-pill" id="phone-floating-pill">
+          <div class="phone-floating-pill" id="phone-floating-pill" aria-live="polite">
             <div class="pill-icon" id="pill-icon" aria-hidden="true">⚡</div>
             <div>
               <strong class="pill-title" id="pill-title">Storage &amp; Device Clarity</strong>
-              <div class="pill-desc" id="pill-desc" style="font-size: 10px; color: var(--text-muted); font-weight: normal;">Transparent scan &middot; On-device control</div>
+              <div class="pill-desc" id="pill-desc">Transparent scan &middot; On-device control</div>
             </div>
           </div>
         </div>
@@ -359,20 +343,20 @@
           <!-- Product Availability Status -->
           <div class="featured-status-box">
             <div class="status-header">
-              <span class="status-badge">CURRENT STATUS: ACTIVE TESTING</span>
-              <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Android 8.0+</span>
+              <span class="status-badge">CURRENT STATUS: LIVE ON GOOGLE PLAY</span>
+              <span class="status-platform">Android 8.0+</span>
             </div>
             <p class="status-body">
-              K-Cleaner is currently in closed testing. We report files actually cleared without inflated claims or unverified system changes. The official Google Play link will be posted here upon public release.
+              K-Cleaner is available on Google Play. We report files actually cleared without inflated claims or unverified system changes.
             </p>
           </div>
 
           <div class="featured-actions">
-            <a href="tester.html" class="btn btn-primary">
-              Join as Beta Tester <span>&rarr;</span>
+            <a href="https://play.google.com/store/apps/details?id=com.deepak.phonecleaner" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Get it on Google Play <span>↗</span>
             </a>
-            <a href="privacy-policy.html" class="link-arrow">
-              App Privacy Disclosures <span>→</span>
+            <a href="tester.html" class="btn btn-secondary">
+              Join Beta <span>&rarr;</span>
             </a>
           </div>
 
@@ -381,47 +365,6 @@
           </div>
         </div>
       </article>
-
-      <!-- Visual Deep Dive / Core App Capabilities -->
-      <div class="kcleaner-deep-dive">
-        <div class="deep-dive-head">
-          <div class="eyebrow">SCREEN-BY-SCREEN TOUR</div>
-          <h3>Engineered for transparency, privacy, and speed</h3>
-          <p>Explore the three core pillars built directly into K-Cleaner.</p>
-        </div>
-        <div class="promo-grid">
-          <article class="promo-card">
-            <div class="promo-img-wrap">
-              <img src="assets/kcleaner-panel-cleaner.png" alt="Clean up and stay organized with K-Cleaner storage tools" loading="lazy">
-            </div>
-            <div class="promo-card-body">
-              <span class="promo-tag">01 / STORAGE SCAN</span>
-              <h4>Clean Up &amp; Stay Organized</h4>
-              <p>Accurate junk scanning, real-time memory breakdown, and transparent removal of temporary app caches without false claims.</p>
-            </div>
-          </article>
-          <article class="promo-card">
-            <div class="promo-img-wrap">
-              <img src="assets/kcleaner-panel-files.png" alt="Explore files and duplicate finder in K-Cleaner" loading="lazy">
-            </div>
-            <div class="promo-card-body">
-              <span class="promo-tag">02 / FILE EXPLORER</span>
-              <h4>Explore &amp; Manage Files</h4>
-              <p>Smart category breakdown across images, videos, audio, and documents, plus an intelligent duplicate finder to recover wasted space.</p>
-            </div>
-          </article>
-          <article class="promo-card">
-            <div class="promo-img-wrap">
-              <img src="assets/kcleaner-panel-tools.png" alt="Device diagnostics and battery telemetry in K-Cleaner" loading="lazy">
-            </div>
-            <div class="promo-card-body">
-              <span class="promo-tag">03 / DIAGNOSTICS</span>
-              <h4>Keep Your Device Healthy</h4>
-              <p>Live battery telemetry (temperature, voltage, charging status), Wi-Fi and mobile data monitor, and comprehensive app manager.</p>
-            </div>
-          </article>
-        </div>
-      </div>
     </section>
 
     <!-- Kalm Rain -->
@@ -448,23 +391,23 @@
                 <div class="phone-notch" aria-hidden="true"></div>
                 <div class="phone-screen">
                   <div class="phone-slider-track">
-                    <div class="phone-slide active" data-icon="🌧️" data-title="Find your calm" data-desc="Home · Rain, focus, and sleep">
-                      <img src="assets/kalm-screen-home.jpg" alt="Kalm Rain home screen with Pure Summer Rain and focus playlists" loading="lazy">
+                    <div class="phone-slide active" aria-hidden="false" data-icon="🌧️" data-title="Find your calm" data-desc="Home · Rain, focus, and sleep">
+                      <img src="assets/kalm-screen-home.jpg" alt="Kalm Rain home screen with Pure Summer Rain and focus playlists" loading="lazy" decoding="async">
                     </div>
-                    <div class="phone-slide" data-icon="🎧" data-title="Rain soundscapes" data-desc="Endless playback · Mixer · Sleep timer">
-                      <img src="assets/kalm-screen-player.jpg" alt="Kalm Rain player screen for Rain on Tent" loading="lazy">
+                    <div class="phone-slide" aria-hidden="true" data-icon="🎧" data-title="Rain soundscapes" data-desc="Endless playback · Mixer · Sleep timer">
+                      <img src="assets/kalm-screen-player.jpg" alt="Kalm Rain player screen for Rain on Tent" loading="lazy" decoding="async">
                     </div>
-                    <div class="phone-slide" data-icon="🌿" data-title="Rain atmospheres" data-desc="Browse rain, focus, and sleep sounds">
-                      <img src="assets/kalm-screen-discover.jpg" alt="Kalm Rain discover screen of rain atmospheres" loading="lazy">
+                    <div class="phone-slide" aria-hidden="true" data-icon="🌿" data-title="Rain atmospheres" data-desc="Browse rain, focus, and sleep sounds">
+                      <img src="assets/kalm-screen-discover.jpg" alt="Kalm Rain discover screen of rain atmospheres" loading="lazy" decoding="async">
                     </div>
-                    <div class="phone-slide" data-icon="📖" data-title="Sleep stories" data-desc="Narrated stories for winding down">
-                      <img src="assets/kalm-screen-stories.jpg" alt="Kalm Rain sleep stories library" loading="lazy">
+                    <div class="phone-slide" aria-hidden="true" data-icon="📖" data-title="Sleep stories" data-desc="Narrated stories for winding down">
+                      <img src="assets/kalm-screen-stories.jpg" alt="Kalm Rain sleep stories library" loading="lazy" decoding="async">
                     </div>
-                    <div class="phone-slide" data-icon="🫧" data-title="Guided breathing" data-desc="Meditation with a rain sound underneath">
-                      <img src="assets/kalm-screen-meditate.jpg" alt="Kalm Rain guided breathing screen" loading="lazy">
+                    <div class="phone-slide" aria-hidden="true" data-icon="🫧" data-title="Guided breathing" data-desc="Meditation with a rain sound underneath">
+                      <img src="assets/kalm-screen-meditate.jpg" alt="Kalm Rain guided breathing screen" loading="lazy" decoding="async">
                     </div>
-                    <div class="phone-slide" data-icon="⏱️" data-title="Sleep timer" data-desc="Rain that fades when you are ready">
-                      <img src="assets/kalm-screen-timer.jpg" alt="Kalm Rain sleep timer on a rain soundscape" loading="lazy">
+                    <div class="phone-slide" aria-hidden="true" data-icon="⏱️" data-title="Sleep timer" data-desc="Rain that fades when you are ready">
+                      <img src="assets/kalm-screen-timer.jpg" alt="Kalm Rain sleep timer on a rain soundscape" loading="lazy" decoding="async">
                     </div>
                   </div>
                 </div>
@@ -487,11 +430,11 @@
             </button>
           </div>
 
-          <div class="phone-floating-pill">
+          <div class="phone-floating-pill" aria-live="polite">
             <div class="pill-icon" aria-hidden="true">🌧️</div>
             <div>
               <strong class="pill-title">Find your calm</strong>
-              <div class="pill-desc" style="font-size: 10px; color: var(--text-muted); font-weight: normal;">Home · Rain, focus, and sleep</div>
+              <div class="pill-desc">Home · Rain, focus, and sleep</div>
             </div>
           </div>
         </div>
@@ -534,8 +477,8 @@
 
           <div class="featured-status-box">
             <div class="status-header">
-              <span class="status-badge">WELLNESS APP</span>
-              <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Android</span>
+              <span class="status-badge">IN PRODUCTION REVIEW</span>
+              <span class="status-platform">Android</span>
             </div>
             <p class="status-body">
               Kalm Rain supports relaxation, focus, and sleep. It is not a medical treatment or a substitute for professional care.
@@ -543,9 +486,13 @@
           </div>
 
           <div class="featured-actions">
-            <a href="kalm-rain-privacy-policy.html" class="btn btn-primary">
-              Privacy Policy <span>&rarr;</span>
+            <a href="mailto:deepak.jindal07@gmail.com?subject=Kalm%20Rain%20App%20Enquiry" class="btn btn-primary">
+              Send Feedback / Early Access <span>↗</span>
             </a>
+          </div>
+
+          <div class="featured-legal-link">
+            Looking for Kalm Rain legal documents? View the dedicated <a href="kalm-rain-privacy-policy.html">App Privacy Policy</a> or the <a href="kalm-rain-terms.html">Terms of Use</a>.
           </div>
         </div>
       </article>
@@ -561,7 +508,7 @@
           </div>
           <span class="badge">Early concepts &middot; In development</span>
         </div>
-        <p class="section-subtitle" style="margin-top: -20px; margin-bottom: 36px;">
+        <p class="section-subtitle workbench-subtitle">
           We're exploring new ways to make everyday digital tasks easier. These concepts are works in progress—not released products.
         </p>
 
@@ -729,31 +676,60 @@
           <div class="eyebrow">GET IN TOUCH</div>
           <h2 id="contact-heading">Let's talk about useful software.</h2>
           <p>
-            Have feedback on K-Cleaner, an idea for one of our upcoming concepts, or a question about our work? We welcome messages from users and collaborators.
+            Have feedback on K-Cleaner or Kalm Rain, an idea for one of our upcoming concepts, or a question about our work? We welcome messages from users and collaborators.
           </p>
+          <div class="contact-meta-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Direct founder support &middot; Typically replies within 24h</span>
+          </div>
         </div>
 
         <div class="contact-methods">
           <!-- Primary Verified Contact Link -->
           <div class="contact-box">
-            <div class="contact-box-info">
-              <span>Direct Email</span>
-              <strong>deepak.jindal07@gmail.com</strong>
+            <div class="contact-box-lead">
+              <div class="contact-box-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <div class="contact-box-info">
+                <span>Direct Email</span>
+                <strong>deepak.jindal07@gmail.com</strong>
+              </div>
             </div>
-            <a href="mailto:deepak.jindal07@gmail.com?subject=Enquiry%20via%20KAD%20Labs%20Website" class="btn btn-accent btn-sm">
-              Send Email ↗
-            </a>
+            <div class="contact-box-actions">
+              <button type="button" class="btn btn-secondary btn-sm btn-copy" data-copy-text="deepak.jindal07@gmail.com" aria-label="Copy direct email address">
+                Copy
+              </button>
+              <a href="mailto:deepak.jindal07@gmail.com?subject=Enquiry%20via%20KAD%20Labs%20Website" class="btn btn-accent btn-sm">
+                Send Email ↗
+              </a>
+            </div>
           </div>
 
           <!-- Studio Domain Mailbox Note -->
           <div class="contact-box">
-            <div class="contact-box-info">
-              <span>Studio Mailbox</span>
-              <strong>contact@kad-labs.com</strong>
+            <div class="contact-box-lead">
+              <div class="contact-box-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                </svg>
+              </div>
+              <div class="contact-box-info">
+                <span>Studio Mailbox</span>
+                <strong>contact@kad-labs.com</strong>
+              </div>
             </div>
-            <a href="mailto:contact@kad-labs.com?subject=KAD%20Labs%20Feedback" class="btn btn-secondary btn-sm" style="color: #ffffff; background: #283a2d; border-color: #3b5240;">
-              Contact Studio ↗
-            </a>
+            <div class="contact-box-actions">
+              <button type="button" class="btn btn-secondary btn-sm btn-copy" data-copy-text="contact@kad-labs.com" aria-label="Copy studio email address">
+                Copy
+              </button>
+              <a href="mailto:contact@kad-labs.com?subject=KAD%20Labs%20Feedback" class="btn btn-secondary btn-sm contact-btn-studio">
+                Contact Studio ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -805,8 +781,9 @@
           <li><a href="privacy-policy.html">K-Cleaner App Privacy</a></li>
           <li><a href="agreement.html">K-Cleaner User Agreement</a></li>
           <li><a href="kalm-rain-privacy-policy.html">Kalm Rain Privacy Policy</a></li>
+          <li><a href="kalm-rain-terms.html">Kalm Rain Terms of Use</a></li>
           <li><a href="beta-terms.html">Beta Testing Terms</a></li>
-          <li><a href="tester.html" style="font-weight: 700; color: var(--text-main);">Join as Beta Tester &rarr;</a></li>
+          <li><a href="tester.html" class="footer-beta-link">Join as Beta Tester &rarr;</a></li>
         </ul>
       </div>
     </div>
@@ -821,6 +798,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261204b"></script>
+  <script src="script.js?v=20261227a"></script>
 </body>
 </html>

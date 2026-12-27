@@ -16,21 +16,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileDrawer = document.querySelector('.mobile-drawer');
 
   if (mobileToggle && mobileDrawer) {
-    const toggleMenu = () => {
+    const toggleMenu = (restoreFocus = false) => {
       const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-      mobileToggle.setAttribute('aria-expanded', !isExpanded);
+      const nextExpanded = !isExpanded;
+      mobileToggle.setAttribute('aria-expanded', String(nextExpanded));
+      mobileDrawer.setAttribute('aria-hidden', String(!nextExpanded));
       mobileToggle.classList.toggle('active');
       mobileDrawer.classList.toggle('open');
-      document.body.style.overflow = !isExpanded ? 'hidden' : '';
+      document.body.style.overflow = nextExpanded ? 'hidden' : '';
+
+      if (nextExpanded) {
+        const firstLink = mobileDrawer.querySelector('a');
+        if (firstLink) firstLink.focus();
+      } else if (restoreFocus) {
+        mobileToggle.focus();
+      }
     };
 
-    mobileToggle.addEventListener('click', toggleMenu);
+    mobileToggle.addEventListener('click', () => toggleMenu(false));
 
     // Close mobile menu when a nav link is clicked
     mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         if (mobileDrawer.classList.contains('open')) {
-          toggleMenu();
+          toggleMenu(false);
         }
       });
     });
@@ -38,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Close on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
-        toggleMenu();
+        toggleMenu(true);
       }
     });
   }
@@ -64,7 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
       sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
 
       slides.forEach((slide, idx) => {
-        slide.classList.toggle('active', idx === currentIndex);
+        const isActive = idx === currentIndex;
+        slide.classList.toggle('active', isActive);
+        slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
       });
 
       dots.forEach((dot, idx) => {
@@ -99,6 +110,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetIndex = parseInt(dot.getAttribute('data-index'), 10);
         if (!isNaN(targetIndex)) updateCarousel(targetIndex);
       });
+    });
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateCarousel(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        updateCarousel(currentIndex + 1);
+      }
     });
 
     let touchStartX = 0;
